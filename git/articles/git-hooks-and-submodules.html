@@ -47,6 +47,39 @@
     line-height: 1.6;
   }
 
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
   /* Section Cards - Expanding Full Width */
   .section-card {
     width: 100%;
@@ -217,6 +250,15 @@
     </ul>
   </div>
 
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <!-- Insert Banner Ad Code Here (728x90) -->
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
   <!-- Section 1 -->
   <div class="section-card">
     <h2>1. Introduction</h2>
@@ -310,6 +352,15 @@ echo "Running pre-commit checks..."</code></pre>
     </ul>
   </div>
 
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <!-- Insert Banner Ad Code Here (728x90) -->
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
   <!-- Section 4 -->
   <div class="section-card">
     <h2>4. What are Git Submodules?</h2>
@@ -386,6 +437,15 @@ echo "Running pre-commit checks..."</code></pre>
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <!-- Insert Banner Ad Code Here (728x90) -->
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
   </div>
 
   <!-- Best Practices Section -->
