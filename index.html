@@ -1,683 +1,501 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Git - Knowledge Base</title>
-  <style>
-    :root {
-      --bg-main: #1a1a1a;
-      --bg-sidebar: #242424;
-      --bg-card: #2a2a2a;
-      --border-color: #333333;
-      --text-main: #eff1f5;
-      --text-muted: #9ca3af;
-      --accent-color: #22c55e;
-      --glow-color: #ff6d00;
-      --sidebar-width: 320px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Calisto MT', 'Bookman Old Style', Georgia, serif !important;
-      font-weight: 700 !important;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-      letter-spacing: 0.025em;
-    }
-
-    .top-header {
-      background-color: #000000;
-      border-bottom: 1px solid #18181b;
-      display: flex;
-      align-items: center;
-      padding: 1rem 1.5rem;
-      flex-shrink: 0;
-      z-index: 20;
-    }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 1.5rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .logo-img {
-      height: 3rem; 
-      width: auto;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.2s ease;
-    }
-
-    .logo-container:hover .logo-img {
-      transform: scale(1.05);
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: #71717a;
-    }
-
-    .logo-separator {
-      color: #71717a;
-      font-size: 1.25rem;
-    }
-
-    .main-container {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .sidebar-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 14;
-      display: none;
-      backdrop-filter: blur(2px);
-    }
-
-    .sidebar-overlay.active {
-      display: block;
-    }
-
-    .sidebar {
-      width: var(--sidebar-width);
-      background-color: var(--bg-sidebar);
-      color: var(--text-muted);
-      border-right: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      padding: 1.25rem 1rem;
-      flex-shrink: 0;
-      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease, opacity 0.2s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden;
-      z-index: 15;
-    }
-
-    .sidebar.collapsed {
-      width: 0;
-      padding: 0;
-      border-right: none;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .sidebar-nav {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .accordion-section {
-      margin-bottom: 0.75rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-card);
-      overflow: hidden;
-    }
-
-    .accordion-header {
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--text-main);
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .accordion-header:hover {
-      background-color: rgba(255, 109, 0, 0.1);
-      color: var(--glow-color);
-    }
-
-    .accordion-icon {
-      font-size: 0.8rem;
-      transition: transform 0.3s ease;
-      color: var(--text-muted);
-    }
-
-    .accordion-section.open .accordion-icon {
-      transform: rotate(180deg);
-      color: var(--accent-color);
-    }
-
-    .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
-      background-color: rgba(0, 0, 0, 0.2);
-    }
-
-    .accordion-section.open .accordion-content {
-      max-height: 2000px;
-      transition: max-height 0.3s ease-in-out;
-    }
-
-    .accordion-content ul {
-      list-style: none;
-      padding: 0.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .nav-link {
-      display: block;
-      background-color: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 0.5rem 0.75rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.82rem;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-link:hover {
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-      background-color: rgba(34, 197, 94, 0.05);
-    }
-
-    .nav-link.active {
-      background-color: rgba(34, 197, 94, 0.15);
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-    }
-
-    /* Ad Slot Component Styles */
-    .ad-slot-container {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 1.5rem 0;
-    }
-
-    .ad-label {
-      font-size: 10px;
-      color: #71717a;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.25rem;
-    }
-
-    .ad-banner-horizontal {
-      width: 100%;
-      max-width: 728px;
-      min-height: 90px;
-      background-color: rgba(39, 39, 42, 0.8);
-      border: 1px solid #27272a;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #71717a;
-      font-size: 0.875rem;
-      overflow: hidden;
-    }
-
-    .content-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      background-color: var(--bg-main);
-      overflow-y: auto;
-    }
-
-    .article-container-wrapper {
-      padding: 2.5rem;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100%;
-    }
-
-    .article-body {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      background-color: rgba(39, 39, 42, 0.4);
-      border: 1px solid rgba(63, 63, 70, 0.8);
-      padding: 40px;
-      border-radius: 12px;
-      transition: max-width 0.3s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .article-body:hover {
-      border-color: var(--glow-color);
-      box-shadow: 0 0 16px -2px rgba(255, 109, 0, 0.4);
-    }
-
-    .loading-text {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .article-navigation {
-      width: 100%;
-      max-width: 1200px;
-      margin: 2rem auto 0 auto;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      transition: max-width 0.3s ease;
-    }
-
-    .article-nav-btn {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 1rem 1.25rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      width: 48%;
-      color: var(--text-main);
-      text-align: left;
-    }
-
-    .article-nav-btn:hover {
-      border-color: var(--glow-color);
-      box-shadow: 0 0 16px -2px rgba(255, 109, 0, 0.4);
-    }
-
-    #nextArticleBtn {
-      text-align: right;
-      align-items: flex-end;
-    }
-
-    .nav-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .nav-title {
-      color: var(--accent-color);
-      font-size: 1rem;
-    }
-
-    .main-footer {
-      width: 100%;
-      max-width: 1200px;
-      margin: 3rem auto 0 auto;
-      padding: 2rem 0;
-      border-top: 1px solid #18181b;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .footer-text {
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      color: #71717a;
-    }
-
-    .footer-brand-orange {
-      color: var(--glow-color);
-    }
-
-    .footer-brand-green {
-      color: var(--accent-color);
-    }
-
-    @media (max-width: 768px) {
-      .top-header { padding: 0.75rem 1rem; }
-      .brand-title { font-size: 1rem; }
-      .logo-img { height: 2.5rem; }
-
-      .sidebar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 280px;
-        box-shadow: 4px 0 16px rgba(0, 0, 0, 0.5);
-        transform: translateX(-100%);
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .sidebar.mobile-open { transform: translateX(0); }
-      .article-container-wrapper { padding: 1rem; }
-      .article-body { padding: 20px; }
-      .article-navigation { flex-direction: column; }
-      .article-nav-btn { width: 100%; }
-      #nextArticleBtn { text-align: left; align-items: flex-start; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Header -->
-  <header class="top-header">
-    <div class="logo-container" id="logoToggle" role="button" tabindex="0" title="Toggle Sidebar">
-      <img src="logo.png" alt="Logo" class="logo-img" onerror="this.style.border='1px dashed #333'; this.style.padding='4px';">
-      <span class="logo-separator">/</span>
-      <span class="brand-title">Git</span>
-    </div>
-  </header>
-
-  <div class="main-container">
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <!-- Left Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <nav class="sidebar-nav" id="sidebarNav">
-
-        <!-- Core Fundamentals -->
-        <div class="accordion-section">
-          <button class="accordion-header">
-            <span>The Core Fundamentals</span>
-            <span class="accordion-icon">▼</span>
-          </button>
-          <div class="accordion-content">
-            <ul>
-              <li><a href="?article=introduction-to-version-control-and-git-architecture" data-slug="introduction-to-version-control-and-git-architecture" class="nav-link">Introduction to Version Control & Git Architecture</a></li>
-              <li><a href="?article=navigating-the-git-lifecycle" data-slug="navigating-the-git-lifecycle" class="nav-link">Navigating the Git Lifecycle</a></li>
-              <li><a href="?article=inspecting-history-and-time-travel" data-slug="inspecting-history-and-time-travel" class="nav-link">Inspecting History & Time Travel</a></li>
-              <li><a href="?article=branching-fundamentals" data-slug="branching-fundamentals" class="nav-link">Branching Fundamentals</a></li>
-              <li><a href="?article=merging-and-basic-conflict-resolution" data-slug="merging-and-basic-conflict-resolution" class="nav-link">Merging & Basic Conflict Resolution</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Collaboration & Remote Workflows -->
-        <div class="accordion-section">
-          <button class="accordion-header">
-            <span>Collaboration & Remote Workflows</span>
-            <span class="accordion-icon">▼</span>
-          </button>
-          <div class="accordion-content">
-            <ul>
-              <li><a href="?article=connecting-to-the-remote-world" data-slug="connecting-to-the-remote-world" class="nav-link">Connecting to the Remote World</a></li>
-              <li><a href="?article=synchronizing-team-changes" data-slug="synchronizing-team-changes" class="nav-link">Synchronizing Team Changes</a></li>
-              <li><a href="?article=mastering-git-stash-and-local-cleanliness" data-slug="mastering-git-stash-and-local-cleanliness" class="nav-link">Mastering Git Stash & Local Cleanliness</a></li>
-              <li><a href="?article=undoing-mistakes-safely" data-slug="undoing-mistakes-safely" class="nav-link">Undoing Mistakes Safely</a></li>
-              <li><a href="?article=resetting-history-the-nuclear-options" data-slug="resetting-history-the-nuclear-options" class="nav-link">Resetting History (The Nuclear Options)</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Advanced Techniques & Enterprise Workflows -->
-        <div class="accordion-section">
-          <button class="accordion-header">
-            <span>Advanced Techniques & Enterprise Workflows</span>
-            <span class="accordion-icon">▼</span>
-          </button>
-          <div class="accordion-content">
-            <ul>
-              <li><a href="?article=rebase-vs-merge" data-slug="rebase-vs-merge" class="nav-link">Rebase vs Merge</a></li>
-              <li><a href="?article=advanced-history-manipulation-interactive-rebase" data-slug="advanced-history-manipulation-interactive-rebase" class="nav-link">Advanced History Manipulation (Interactive Rebase)</a></li>
-              <li><a href="?article=cherry-picking-and-debugging-history" data-slug="cherry-picking-and-debugging-history" class="nav-link">Cherry-Picking & Debugging History</a></li>
-              <li><a href="?article=enterprise-branching-strategies" data-slug="enterprise-branching-strategies" class="nav-link">Enterprise Branching Strategies</a></li>
-              <li><a href="?article=git-hooks-and-submodules" data-slug="git-hooks-and-submodules" class="nav-link">Git Hooks & Submodules</a></li>
-            </ul>
-          </div>
-        </div>
-
-      </nav>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="content-area" id="contentArea">
-      <div class="article-container-wrapper">
-
-        <!-- AD SLOT 1: ABOVE ARTICLE CONTENT -->
-        <div class="ad-slot-container">
-          <span class="ad-label">Advertisement</span>
-          <div class="ad-banner-horizontal">
-            <span>Horizontal Banner Ad (728 × 90)</span>
-          </div>
-        </div>
-
-        <article class="article-body" id="articleContainer">
-          <p class="loading-text">Loading topic content...</p>
-        </article>
-
-        <!-- Bottom Navigation -->
-        <div class="article-navigation" id="articleNav" style="display: none;">
-          <button id="prevArticleBtn" class="article-nav-btn">
-            <span class="nav-label">← Previous</span>
-            <span class="nav-title" id="prevArticleTitle"></span>
-          </button>
-          <button id="nextArticleBtn" class="article-nav-btn">
-            <span class="nav-label">Next →</span>
-            <span class="nav-title" id="nextArticleTitle"></span>
-          </button>
-        </div>
-
-        <!-- AD SLOT 2: ABOVE FOOTER -->
-        <div class="ad-slot-container">
-          <span class="ad-label">Advertisement</span>
-          <div class="ad-banner-horizontal">
-            <span>Horizontal Banner Ad (728 × 90)</span>
-          </div>
-        </div>
-
-        <!-- Footer -->
-        <footer class="main-footer">
-          <p class="footer-text">
-            Presented by <span class="footer-brand-orange">Tabspace</span> <span class="footer-brand-green">Presentations</span> &copy; 2026. All rights reserved.
-          </p>
-        </footer>
-      </div>
-    </main>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const sidebar = document.getElementById('sidebar');
-      const logoToggle = document.getElementById('logoToggle');
-      const sidebarNav = document.getElementById('sidebarNav');
-      const sidebarOverlay = document.getElementById('sidebarOverlay');
-      const articleContainer = document.getElementById('articleContainer');
-      
-      const articleNav = document.getElementById('articleNav');
-      const prevBtn = document.getElementById('prevArticleBtn');
-      const nextBtn = document.getElementById('nextArticleBtn');
-      const prevTitle = document.getElementById('prevArticleTitle');
-      const nextTitle = document.getElementById('nextArticleTitle');
-
-      function closeMobileSidebar() {
-        if (window.innerWidth <= 768) {
-          sidebar.classList.remove('mobile-open');
-          sidebarOverlay.classList.remove('active');
-        }
-      }
-
-      logoToggle.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          sidebar.classList.toggle('mobile-open');
-          sidebarOverlay.classList.toggle('active', sidebar.classList.contains('mobile-open'));
-        } else {
-          sidebar.classList.toggle('collapsed');
-        }
-      });
-
-      sidebarOverlay.addEventListener('click', closeMobileSidebar);
-
-      const accordionHeaders = document.querySelectorAll('.accordion-header');
-      accordionHeaders.forEach(header => {
-        header.addEventListener('click', () => {
-          const section = header.parentElement;
-          const isOpen = section.classList.contains('open');
-
-          document.querySelectorAll('.accordion-section').forEach(sec => {
-            sec.classList.remove('open');
-          });
-
-          if (!isOpen) {
-            section.classList.add('open');
-          }
-        });
-      });
-
-      // Relative Fetching logic (Uses ./ to keep relative path safe across hosts)
-      async function loadArticle(slug, pushToHistory = true) {
-        if (!slug) return;
-
-        const contentArea = document.getElementById('contentArea');
-        if (contentArea) contentArea.scrollTo({ top: 0, behavior: 'smooth' });
-        
-        articleContainer.innerHTML = '<p class="loading-text">Loading topic content...</p>';
-        articleNav.style.display = 'none';
-
-        // Direct relative path targeting the articles directory
-        const fetchPath = `./articles/${slug}.html?t=${Date.now()}`;
-
-        try {
-          const response = await fetch(fetchPath);
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status} - ${response.statusText}`);
-          }
-
-          const htmlContent = await response.text();
-          articleContainer.innerHTML = htmlContent;
-
-          if (pushToHistory) {
-            const currentUrl = new URL(window.location.href);
-            currentUrl.searchParams.set('article', slug);
-            history.pushState({ slug }, '', currentUrl.pathname + currentUrl.search);
-          }
-
-          updateActiveLink(slug);
-          updateNavigationButtons(slug);
-
-        } catch (error) {
-          articleContainer.innerHTML = `
-            <div style="padding: 1rem 0;">
-              <h2 style="color: #ff6d00;">Topic Content Not Found</h2>
-              <p style="margin-top: 0.5rem;">Failed to fetch <code>articles/${slug}.html</code>.</p>
-              <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #9ca3af;">Checked Path: <code>${fetchPath}</code></p>
-            </div>
-          `;
-          console.error('Fetch Error:', error);
-        }
-      }
-
-      function updateNavigationButtons(currentSlug) {
-        const links = Array.from(sidebarNav.querySelectorAll('.nav-link'));
-        const currentIndex = links.findIndex(link => link.dataset.slug === currentSlug);
-
-        if (currentIndex === -1) {
-          articleNav.style.display = 'none';
-          return;
-        }
-
-        articleNav.style.display = 'flex';
-
-        if (currentIndex > 0) {
-          const prevLink = links[currentIndex - 1];
-          prevBtn.style.visibility = 'visible';
-          prevTitle.textContent = prevLink.textContent;
-          prevBtn.dataset.targetSlug = prevLink.dataset.slug;
-        } else {
-          prevBtn.style.visibility = 'hidden'; 
-        }
-
-        if (currentIndex < links.length - 1) {
-          const nextLink = links[currentIndex + 1];
-          nextBtn.style.visibility = 'visible';
-          nextTitle.textContent = nextLink.textContent;
-          nextBtn.dataset.targetSlug = nextLink.dataset.slug;
-        } else {
-          nextBtn.style.visibility = 'hidden';
-        }
-      }
-
-      prevBtn.addEventListener('click', () => {
-        if (prevBtn.dataset.targetSlug) loadArticle(prevBtn.dataset.targetSlug, true);
-      });
-
-      nextBtn.addEventListener('click', () => {
-        if (nextBtn.dataset.targetSlug) loadArticle(nextBtn.dataset.targetSlug, true);
-      });
-
-      function updateActiveLink(slug) {
-        const links = sidebarNav.querySelectorAll('.nav-link');
-        links.forEach(link => {
-          if (link.dataset.slug === slug) {
-            link.classList.add('active');
-            const parentSection = link.closest('.accordion-section');
-            if (parentSection) {
-              parentSection.classList.add('open');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabspace Blogs</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore insightful computer science articles, architectural breakdowns, and software development guides at Tabspace Blogs.">
+    <meta name="keywords" content="Tabspace Blogs, CS Articles, Git, Linux, Pointers, Software Development, Technical Writing">
+    <meta name="author" content="Tabspace Presentations">
+    <link rel="canonical" href="https://www.tabspacepresentations.com/blogs/">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#ff6D00',
+                            green: '#22c55e'
+                        }
+                    }
+                }
             }
-          } else {
-            link.classList.remove('active');
-          }
+        }
+    </script>
+    <style>
+        .font-calisto {
+            font-family: 'Calisto MT', 'Bookman Old Style', Georgia, serif;
+        }
+
+        :root {
+            --bg-main: #1a1a1a;
+            --bg-card: #2a2a2a;
+            --border-color: #333333;
+            --text-main: #eff1f5;
+            --text-muted: #9ca3af;
+            --accent-green: #22c55e;
+            --glow-orange: #ff6D00;
+        }
+
+        /* Global Font Weight */
+        * {
+            font-weight: 700 !important;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            letter-spacing: 0.025em;
+        }
+
+        /* Fixed offset for section anchor scrolling */
+        section[id] {
+            scroll-margin-top: 140px;
+        }
+
+        /* Base Card & Nav Button Styles */
+        .card-section, .btn-card {
+            background-color: rgba(39, 39, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* STANDARD HOVER: Text turns GREEN (#22c55e), Glow & Border turn ORANGE (#ff6d00) */
+        .std-hover {
+            transition: all 0.25s ease-in-out;
+        }
+        .std-hover:hover h2, 
+        .std-hover:hover h3, 
+        .std-hover:hover span:not(.no-hover-override):not(.arrow):not(.preserve-white):not(.preserve-orange):not(.preserve-green) {
+            color: var(--accent-green) !important;
+        }
+        
+        /* EXCEPTION: Hard lock specific spans inside std-hover sections */
+        .std-hover:hover .preserve-white {
+            color: #ffffff !important;
+        }
+        .std-hover:hover .preserve-orange {
+            color: #ff6D00 !important;
+        }
+        .std-hover:hover .preserve-green {
+            color: #22c55e !important;
+        }
+
+        .std-hover:hover {
+            border-color: var(--glow-orange) !important;
+            box-shadow: 0 0 16px 2px rgba(255, 109, 0, 0.45) !important;
+        }
+
+        /* ARTICLES CARD HOVER */
+        .article-card-hover {
+            transition: all 0.25s ease-in-out;
+        }
+        .article-card-hover:hover {
+            border-color: var(--glow-orange) !important;
+            box-shadow: 0 0 16px 2px rgba(255, 109, 0, 0.45) !important;
+        }
+        .article-card-hover:hover h3 {
+            color: var(--accent-green) !important;
+        }
+
+        /* Image Zoom Effect on Card Hover */
+        .article-card-hover:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Custom Orange CTA Buttons for Articles */
+        .cta-btn-orange {
+            background: linear-gradient(135deg, #ff6D00 0%, #ff8500 100%);
+            color: #000000 !important;
+            border: 1px solid #ff6D00;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(255, 109, 0, 0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn-orange:hover {
+            background: #121212 !important;
+            color: var(--accent-green) !important;
+            border-color: var(--glow-orange) !important;
+            box-shadow: 0 0 22px 4px rgba(255, 109, 0, 0.6) !important;
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .arrow {
+            display: inline-block;
+            transition: transform 0.2s ease, color 0.25s ease;
+            color: #000000 !important;
+        }
+
+        .cta-btn-orange:hover .arrow {
+            color: var(--accent-green) !important;
+            transform: translateX(4px);
+        }
+
+        /* Typing Cursor Effect */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #22c55e;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--glow-orange);
+        }
+    </style>
+
+    <!-- Global topic array initialization -->
+    <script>
+        window.numArticles = [];
+        window.aArticles = [];
+        window.bArticles = [];
+        window.cArticles = [];
+        window.dArticles = [];
+        window.eArticles = [];
+        window.fArticles = [];
+        window.gArticles = [];
+        window.hArticles = [];
+        window.iArticles = [];
+        window.jArticles = [];
+        window.kArticles = [];
+        window.lArticles = [];
+        window.mArticles = [];
+        window.nArticles = [];
+        window.oArticles = [];
+        window.pArticles = [];
+        window.qArticles = [];
+        window.rArticles = [];
+        window.sArticles = [];
+        window.tArticles = [];
+        window.uArticles = [];
+        window.vArticles = [];
+        window.wArticles = [];
+        window.xArticles = [];
+        window.yArticles = [];
+        window.zArticles = [];
+    </script>
+
+    <!-- Topic List Script Tags from 'names' folder -->
+    <script src="./names/num.js"></script>
+    <script src="./names/A.js"></script>
+    <script src="./names/B.js"></script>
+    <script src="./names/C.js"></script>
+    <script src="./names/D.js"></script>
+    <script src="./names/E.js"></script>
+    <script src="./names/F.js"></script>
+    <script src="./names/G.js"></script>
+    <script src="./names/H.js"></script>
+    <script src="./names/I.js"></script>
+    <script src="./names/J.js"></script>
+    <script src="./names/K.js"></script>
+    <script src="./names/L.js"></script>
+    <script src="./names/M.js"></script>
+    <script src="./names/N.js"></script>
+    <script src="./names/O.js"></script>
+    <script src="./names/P.js"></script>
+    <script src="./names/Q.js"></script>
+    <script src="./names/R.js"></script>
+    <script src="./names/S.js"></script>
+    <script src="./names/T.js"></script>
+    <script src="./names/U.js"></script>
+    <script src="./names/V.js"></script>
+    <script src="./names/W.js"></script>
+    <script src="./names/X.js"></script>
+    <script src="./names/Y.js"></script>
+    <script src="./names/Z.js"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-calisto antialiased min-h-screen selection:bg-brand-orange selection:text-black flex flex-col justify-between">
+
+    <!-- DEEP BLACK STICKY HEADER -->
+    <header class="sticky top-0 z-50 bg-black border-b border-zinc-900 px-6 py-4 transition-all">
+        <div class="w-full flex items-center justify-between gap-4">
+            <!-- Logo Container (Non-clickable, zoom on hover only) -->
+            <div class="flex items-center gap-3 select-none">
+                <div class="flex items-center shrink-0 py-1 cursor-default" aria-label="Tabspace Blogs Logo Container">
+                    <img src="./images/logo.png" alt="Tabspace Presentations Logo" class="h-16 md:h-20 w-auto object-contain block opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300" />
+                </div>
+                <span class="text-zinc-500 text-lg md:text-2xl font-light">/ Blogs</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-3 text-base" aria-label="Main Navigation">
+                <a href="#featured" class="btn-card std-hover text-white px-5 py-2.5 text-sm">Featured Topics</a>
+                <a href="#all-topics" class="btn-card std-hover text-white px-5 py-2.5 text-sm">All Topics</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- EXPANDED MAIN CONTAINER -->
+    <main class="w-full px-6 py-8 space-y-12 max-w-[1400px] mx-auto flex-grow">
+
+        <!-- HERO SECTION WITH TYPING ANIMATION -->
+        <section class="card-section std-hover p-8 md:p-14 text-center flex flex-col items-center justify-center space-y-6">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl tracking-tight leading-tight">
+                <span class="preserve-white" style="color: #ffffff;">Welcome to</span> <span class="preserve-orange" style="color: #ff6D00;">Tabspace</span> <span class="preserve-green" style="color: #22c55e;">Blogs</span>
+            </h1>
+            <div class="text-xl md:text-3xl text-zinc-300 font-medium h-12 flex items-center justify-center">
+                <span id="typed-text" class="text-zinc-300 transition-colors duration-200"></span><span class="typing-cursor" id="typed-cursor">&nbsp;</span>
+            </div>
+            <p class="text-zinc-400 text-sm md:text-base max-w-2xl">
+                Explore high-performance computer science concepts, architectural breakdowns, and software engineering guides.
+            </p>
+        </section>
+
+        <!-- SEARCH BAR SECTION -->
+        <section class="max-w-xl mx-auto">
+            <div class="relative">
+                <input type="text" id="article-search" placeholder="Search topics (e.g., Git, Linux, Pointers)..." class="w-full bg-[#2a2a2a] border border-[#333333] text-white placeholder-zinc-500 rounded-xl px-5 py-3.5 focus:outline-none focus:border-[#ff6D00] focus:ring-1 focus:ring-[#ff6D00] transition-colors shadow-inner" oninput="filterArticles()">
+            </div>
+        </section>
+
+        <!-- FEATURED TOPICS SECTION -->
+        <section id="featured" class="space-y-6 scroll-mt-36">
+            <div class="flex items-center justify-between border-b border-[#333333] pb-3">
+                <h2 class="text-2xl text-white tracking-wide">Featured Topics</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Git Card -->
+                <div class="searchable-item card-section article-card-hover overflow-hidden flex flex-col group" data-name="git">
+                    <div class="aspect-video w-full bg-gradient-to-br from-green-950/30 via-[#1a1a1a] to-black relative flex items-center justify-center overflow-hidden border-b border-[#333333]">
+                        <img src="./images/git.png" alt="Git" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-300" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="text-xl text-white tracking-wide">Git</h3>
+                            <a href="topics/git/" class="cta-btn-orange inline-flex items-center gap-2 px-4 py-2 text-sm shrink-0">
+                                Read <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Linux Card -->
+                <div class="searchable-item card-section article-card-hover overflow-hidden flex flex-col group" data-name="linux">
+                    <div class="aspect-video w-full bg-gradient-to-br from-green-950/30 via-[#1a1a1a] to-black relative flex items-center justify-center overflow-hidden border-b border-[#333333]">
+                        <img src="./images/linux.png" alt="Linux" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-300" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="text-xl text-white tracking-wide">Linux</h3>
+                            <a href="topics/linux/" class="cta-btn-orange inline-flex items-center gap-2 px-4 py-2 text-sm shrink-0">
+                                Read <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pointers Card -->
+                <div class="searchable-item card-section article-card-hover overflow-hidden flex flex-col group" data-name="pointers">
+                    <div class="aspect-video w-full bg-gradient-to-br from-green-950/30 via-[#1a1a1a] to-black relative flex items-center justify-center overflow-hidden border-b border-[#333333]">
+                        <img src="./images/pointers.png" alt="Pointers" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-300" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="text-xl text-white tracking-wide">Pointers</h3>
+                            <a href="topics/pointers/" class="cta-btn-orange inline-flex items-center gap-2 px-4 py-2 text-sm shrink-0">
+                                Read <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALL TOPICS SECTION -->
+        <section id="all-topics" class="space-y-6 scroll-mt-36">
+            <div class="flex items-center justify-between border-b border-[#333333] pb-3">
+                <h2 class="text-2xl text-white tracking-wide">All Topics</h2>
+            </div>
+
+            <!-- Grid for Dynamic Loading (2 Columns) -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Dynamically populated from JS files -->
+            </div>
+
+            <!-- Load More Button Container -->
+            <div id="load-more-container" class="text-center pt-6">
+                <button onclick="loadMoreArticles()" class="cta-btn-orange px-8 py-3.5 text-base active:scale-95">
+                    Load More Topics <span class="arrow">↓</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="py-8 border-t border-zinc-900 text-center mt-12">
+        <p class="text-xs tracking-wider text-zinc-500">
+            Presented by <span class="font-bold text-[#ff6D00]">Tabspace</span> <span class="font-bold text-brand-green">Presentations</span> &copy; 2026. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- SCRIPTS: TYPING ANIMATION & DYNAMIC EXTERNAL JS FETCH LOGIC -->
+    <script>
+        const words = ["Git", "Linux", "Pointers", "Algorithms", "System Design", "C Programming"];
+        let i = 0;
+
+        function typingEffect() {
+            const word = words[i].split("");
+            const typedTextSpan = document.getElementById("typed-text");
+            
+            function addLetter() {
+                if (word.length > 0) {
+                    typedTextSpan.textContent += word.shift();
+                } else {
+                    setTimeout(eraseEffect, 2000);
+                    return;
+                }
+                setTimeout(addLetter, 100);
+            }
+            addLetter();
+        }
+
+        function eraseEffect() {
+            const word = words[i].split("");
+            const typedTextSpan = document.getElementById("typed-text");
+            
+            function removeLetter() {
+                if (word.length > 0) {
+                    word.pop();
+                    typedTextSpan.textContent = word.join("");
+                } else {
+                    i = (i + 1) % words.length;
+                    setTimeout(typingEffect, 500);
+                    return;
+                }
+                setTimeout(removeLetter, 50);
+            }
+            removeLetter();
+        }
+
+        // Combine all loaded global arrays from names folder
+        const allArticles = [
+            ...(window.numArticles || []),
+            ...(window.aArticles || []),
+            ...(window.bArticles || []),
+            ...(window.cArticles || []),
+            ...(window.dArticles || []),
+            ...(window.eArticles || []),
+            ...(window.fArticles || []),
+            ...(window.gArticles || []),
+            ...(window.hArticles || []),
+            ...(window.iArticles || []),
+            ...(window.jArticles || []),
+            ...(window.kArticles || []),
+            ...(window.lArticles || []),
+            ...(window.mArticles || []),
+            ...(window.nArticles || []),
+            ...(window.oArticles || []),
+            ...(window.pArticles || []),
+            ...(window.qArticles || []),
+            ...(window.rArticles || []),
+            ...(window.sArticles || []),
+            ...(window.tArticles || []),
+            ...(window.uArticles || []),
+            ...(window.vArticles || []),
+            ...(window.wArticles || []),
+            ...(window.xArticles || []),
+            ...(window.yArticles || []),
+            ...(window.zArticles || [])
+        ];
+
+        let currentIndex = 0;
+        const batchSize = 50;
+
+        function renderArticles(articlesToRender, append = false) {
+            const grid = document.getElementById("articles-grid");
+            if (!append) grid.innerHTML = "";
+
+            if (articlesToRender.length === 0 && !append) {
+                grid.innerHTML = `<p class="text-zinc-500 col-span-full text-center py-8">No topics found.</p>`;
+                return;
+            }
+
+            articlesToRender.forEach(article => {
+                const card = document.createElement("div");
+                card.className = "searchable-item card-section article-card-hover overflow-hidden flex flex-col group";
+                card.setAttribute("data-name", article.name.toLowerCase());
+                card.innerHTML = `
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <h4 class="text-lg text-white tracking-wide">${article.name}</h4>
+                            <a href="${article.path}" class="cta-btn-orange inline-flex items-center gap-2 px-4 py-2 text-sm shrink-0">
+                                Read <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function initLoadMore() {
+            currentIndex = Math.min(batchSize, allArticles.length);
+            renderArticles(allArticles.slice(0, currentIndex));
+            
+            if (currentIndex >= allArticles.length) {
+                document.getElementById("load-more-container").style.display = "none";
+            }
+        }
+
+        function loadMoreArticles() {
+            const nextIndex = Math.min(currentIndex + batchSize, allArticles.length);
+            const remainingArticles = allArticles.slice(currentIndex, nextIndex);
+            renderArticles(remainingArticles, true);
+            currentIndex = nextIndex;
+
+            if (currentIndex >= allArticles.length) {
+                document.getElementById("load-more-container").style.display = "none";
+            }
+        }
+
+        function filterArticles() {
+            const query = document.getElementById("article-search").value.toLowerCase();
+            const loadMoreBtn = document.getElementById("load-more-container");
+
+            if (query.trim() !== "") {
+                if (loadMoreBtn) loadMoreBtn.style.display = "none";
+                const filtered = allArticles.filter(article => article.name.toLowerCase().includes(query));
+                renderArticles(filtered);
+            } else {
+                if (loadMoreBtn) loadMoreBtn.style.display = "";
+                renderArticles(allArticles.slice(0, currentIndex));
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(typingEffect, 1000);
+            initLoadMore();
         });
-      }
-
-      sidebarNav.addEventListener('click', (e) => {
-        const targetLink = e.target.closest('.nav-link');
-        if (!targetLink) return;
-
-        e.preventDefault();
-        const slug = targetLink.dataset.slug;
-        if (slug) {
-          loadArticle(slug, true);
-          closeMobileSidebar();
-        }
-      });
-
-      window.addEventListener('popstate', (e) => {
-        resolveInitialRoute();
-      });
-
-      function resolveInitialRoute() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const articleParam = urlParams.get('article');
-
-        if (articleParam) {
-          loadArticle(articleParam, false);
-        } else {
-          const firstLink = sidebarNav.querySelector('.nav-link');
-          if (firstLink && firstLink.dataset.slug) {
-            loadArticle(firstLink.dataset.slug, false);
-          }
-        }
-      }
-
-      resolveInitialRoute();
-    });
-  </script>
+    </script>
 </body>
 </html>
