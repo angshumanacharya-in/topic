@@ -214,6 +214,39 @@
       color: var(--accent-color);
     }
 
+    /* Ad Slot Component Styles */
+    .ad-slot-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 1.5rem 0;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .ad-banner-horizontal {
+      width: 100%;
+      max-width: 728px;
+      min-height: 90px;
+      background-color: rgba(39, 39, 42, 0.8);
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #71717a;
+      font-size: 0.875rem;
+      overflow: hidden;
+    }
+
     .content-area {
       flex: 1;
       display: flex;
@@ -425,6 +458,15 @@
     <!-- Main Content Area -->
     <main class="content-area" id="contentArea">
       <div class="article-container-wrapper">
+
+        <!-- AD SLOT 1: ABOVE ARTICLE CONTENT -->
+        <div class="ad-slot-container">
+          <span class="ad-label">Advertisement</span>
+          <div class="ad-banner-horizontal">
+            <span>Horizontal Banner Ad (728 × 90)</span>
+          </div>
+        </div>
+
         <article class="article-body" id="articleContainer">
           <p class="loading-text">Loading topic content...</p>
         </article>
@@ -439,6 +481,14 @@
             <span class="nav-label">Next →</span>
             <span class="nav-title" id="nextArticleTitle"></span>
           </button>
+        </div>
+
+        <!-- AD SLOT 2: ABOVE FOOTER -->
+        <div class="ad-slot-container">
+          <span class="ad-label">Advertisement</span>
+          <div class="ad-banner-horizontal">
+            <span>Horizontal Banner Ad (728 × 90)</span>
+          </div>
         </div>
 
         <!-- Footer -->
